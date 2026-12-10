@@ -204,7 +204,7 @@ footer p {
   color: #888;
 }
 
-/* ===== MOBILE-FRIENDLY - GLOBAL FIX ===== */
+/* ===== MOBILE-FRIENDLY ===== */
 * {
   box-sizing: border-box;
 }
@@ -321,5 +321,98 @@ body {
   header,
   footer {
     padding: 10px !important;
+  }
+}
+
+/* ===== HOMEPAGE + NAVBARS ON PHONE ===== */
+@media (max-width: 768px) {
+
+  /* Hero - stack photo on top of text */
+  .hero,
+  .hero-section,
+  .intro,
+  .home-hero,
+  .landing,
+  .about-preview {
+    flex-direction: column !important;
+    text-align: center !important;
+    align-items: center !important;
+    gap: 16px !important;
+    padding: 20px 16px !important;
+  }
+
+  /* hero image - smaller and centred */
+  .hero img,
+  .hero-section img,
+  .intro img,
+  .profile-img,
+  .profile-pic,
+  .home-img {
+    width: 180px !important;
+    height: 180px !important;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto !important;
+  }
+
+  /* Top navbar - keep it tight so it doesn't take whole screen */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: inherit;
+  }
+
+  header nav a {
+    padding: 8px 0 !important;
+    font-size: 15px !important;
+  }
+
+  /* Bottom footer navbar - smaller, 2 columns so it doesn't scroll forever */
+  footer nav ul,
+  .footer-nav ul,
+  .bottom-nav ul {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px 16px !important;
+  }
+
+  footer nav a {
+    width: auto !important;
+    padding: 6px 10px !important;
+    font-size: 14px !important;
+  }
+
+  footer p {
+    text-align: center;
+    font-size: 13px;
+  }
+}
+
+/* ===== TOP NAV SCROLLS AWAY, BOTTOM NAV STAYS ===== */
+@media (max-width: 768px) {
+
+  /* Top navbar - scrolls away with the page */
+  header {
+    position: static !important;
+    top: auto !important;
+  }
+
+  /* Bottom navbar - stays visible at the bottom */
+  footer {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    z-index: 100;
+    /* keeps the soft background so text doesn't show through */
+    background: inherit;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Making room so the bottom navbar doesn't cover content */
+  body {
+    padding-bottom: 90px !important;
   }
 }
