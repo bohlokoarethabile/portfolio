@@ -6,7 +6,8 @@
 }
 
 /* ===== Layout & Fonts ===== */
-html, body {
+html,
+body {
   height: 100%;
 }
 
@@ -28,7 +29,7 @@ body {
   padding: 20px 60px;
   background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(10px);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -127,7 +128,7 @@ section {
   background: #fffaf0;
   padding: 30px;
   border-radius: 15px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
   animation: fadeIn 2s ease;
 }
 
@@ -178,7 +179,7 @@ footer {
   background: #fffaf0;
   text-align: center;
   padding: 40px 20px;
-  border-top: 1px solid rgba(0,0,0,0.05);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
   font-size: 0.95rem;
   color: #666;
   margin-top: auto;
@@ -221,7 +222,7 @@ footer p {
   background: #fffaf0;
   padding: 30px;
   border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 .philosophy h3 {
@@ -232,7 +233,8 @@ footer p {
 
 .journey {
   margin-top: 50px;
-  margin-bottom: 20px; /* smaller space before photo */
+  margin-bottom: 20px;
+  /* smaller space before photo */
 }
 
 .journey h3 {
@@ -269,7 +271,7 @@ footer p {
   position: absolute;
   width: 260px;
   height: 260px;
-  background: radial-gradient(circle, rgba(215,169,163,0.25) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(215, 169, 163, 0.25) 0%, transparent 70%);
   top: -30px;
   left: 50%;
   transform: translateX(-50%);
@@ -284,13 +286,13 @@ footer p {
   max-width: 620px;
   border-radius: 22px;
   border: 6px solid #fbe9e7;
-  box-shadow: 0 10px 28px rgba(215,169,163,0.25);
+  box-shadow: 0 10px 28px rgba(215, 169, 163, 0.25);
   transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .about-photo img:hover {
   transform: scale(1.05);
-  box-shadow: 0 14px 35px rgba(215,169,163,0.35);
+  box-shadow: 0 14px 35px rgba(215, 169, 163, 0.35);
 }
 
 /* ===== Closing Quote (Soft Transition Below Photo) ===== */
@@ -336,6 +338,7 @@ footer p {
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -343,8 +346,13 @@ footer p {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes fadeUp {
@@ -352,6 +360,7 @@ footer p {
     opacity: 0;
     transform: translateY(25px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -378,5 +387,92 @@ footer p {
 
   .about-photo img {
     max-width: 100%;
+  }
+}
+
+/* ===== ABOUT PAGE - MOBILE FIX  ===== */
+@media (max-width: 768px) {
+
+  /* Kill the big desktop padding that cuts off text */
+  .about,
+  section.about,
+  section {
+    padding: 20px 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow-x: hidden;
+  }
+
+  /* Stack photo on top, text under - instead of side-by-side */
+  .about-container,
+  .about-content {
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 16px !important;
+    padding: 0 !important;
+  }
+
+  .about-container>div,
+  .about-content>div {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: none !important;
+  }
+
+  /* The glass card itself */
+  .about {
+    flex: none !important;
+    background: rgba(255, 255, 255, 0.6) !important;
+    backdrop-filter: blur(8px);
+  }
+
+  /* Headings + text - don't overflow */
+  .about h1,
+  .about h2,
+  .about-container h1,
+  .about-container h2 {
+    font-size: 26px !important;
+    line-height: 1.2 !important;
+    word-break: break-word;
+  }
+
+  .about p,
+  .about-container p {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Philosophy + Journey sections below it */
+  .philosophy,
+  .journey {
+    padding: 20px 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .philosophy>div,
+  .journey>div {
+    width: 100% !important;
+    flex-direction: column !important;
+  }
+
+  /* Top navbar on About page - stack it like the other pages */
+  header nav ul,
+  header nav {
+    flex-direction: column !important;
+    gap: 8px !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  header nav a {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 8px 0 !important;
   }
 }
